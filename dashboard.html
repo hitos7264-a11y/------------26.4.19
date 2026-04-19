@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#fafaf9">
+<meta name="description" content="OPM・SPM推移、属性別貧困率、地域比較、食料不安、ホームレス、医療債務、OBBBA影響規模──本サイトが扱う主要指標を一括で把握できる統計ダッシュボード。">
+<title>統計ダッシュボード | アメリカの貧困家庭の真実</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@500;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .chart-card {
+    background: var(--bg-elev-1);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: 20px 16px;
+    margin: 0 0 20px;
+    box-shadow: var(--shadow-sm);
+  }
+  .chart-card-title {
+    font-family: var(--font-serif);
+    font-weight: 900;
+    font-size: 17px;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+    line-height: 1.4;
+  }
+  .chart-card-sub {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 14px;
+    line-height: 1.6;
+  }
+  .chart-wrap {
+    position: relative;
+    height: 320px;
+    width: 100%;
+  }
+  .chart-wrap.tall { height: 420px; }
+  .chart-wrap.short { height: 260px; }
+  .chart-source {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 10px;
+    font-family: var(--font-mono);
+    line-height: 1.5;
+  }
+</style>
+</head>
+<body>
+<div data-partial="header"></div>
+<div data-partial="drawer"></div>
+
+<main>
+  <header class="article-header">
+    <div class="container">
+      <nav class="breadcrumb">
+        <a href="index.html">ホーム</a>
+        <span class="breadcrumb-sep">›</span>
+        <span>統計ダッシュボード</span>
+      </nav>
+      <div class="article-eyebrow">DATA DASHBOARD · 主要指標一覧</div>
+      <h1 class="article-title">統計ダッシュボード──数字が語る「貧困のかたち」</h1>
+      <p class="article-subtitle">OPM・SPMの時系列、属性別・地域別の断面、食料不安・ホームレス・医療債務、そしてOBBBA影響規模──本サイトの14部で扱う主要指標を12のビジュアルに凝縮。スマホで読みやすいよう、すべて縦スクロール・1図1カード形式で配置している。</p>
+      <div class="article-meta">
+        <span>📅 2024〜2026データ</span>
+        <span>📊 Census / USDA / HUD / KFF / CBO</span>
+        <span>📉 Chart.js v4</span>
+      </div>
+    </div>
+  </header>
+
+  <article class="article-body">
+    <div class="container">
+
+      <!-- SECTION 1: SCALE -->
+      <section class="chapter">
+        <div class="chapter-header">
+          <div class="chapter-num">Section 1</div>
+          <h2 class="chapter-title">規模──3レイヤーの貧困</h2>
+        </div>
+        <div class="chapter-body">
+          <p>公式貧困率（OPM）、補足的貧困率（SPM）、ALICE＋貧困世帯比率という3つの尺度を重ねると、「1割の問題」から「4割の実態」へと景色が変わる。</p>
+
+          <div class="chart-card">
+            <div class="chart-card-title">OPM・SPM・ALICEの比較（2024）</div>
+            <div class="chart-card-sub">OPM：食料支出のみを基準にした1960年代設計。SPM：現金給付・地域生活費・必須支出を考慮した補足指標。ALICE：働いても家計サバイバル予算を支払えない世帯。</div>
+            <div class="chart-wrap"><canvas id="chartScale"></canvas></div>
+            <div class="chart-source">Source: U.S. Census Bureau "Income in the United States: 2024" (2025.09), United Way ALICE (2023)</div>
+          </div>
+
+          <div class="chart-card">
+            <div class="chart-card-title">OPM公式貧困率・近年の推移（%）</div>
+            <div class="chart-card-sub">2020年コロナ給付・CTC拡張で大幅改善、2022年給付失効で急反発、2024年は2年連続の低下で10.6%。</div>
+            <div class="chart-wrap"><canvas id="chartOPM"></canvas></div>
+            <div class="chart-source">Source: U.S. Census Bureau, 2019〜2024各年"Income"シリーズ</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: DEMOGRAPHICS -->
+      <section class="chapter">
+        <div class="chapter-header">
+          <div class="chapter-num">Section 2</div>
+          <h2 class="chapter-title">属性別──誰が最も困っているか</h2>
+        </div>
+        <div class="chapter-body">
+          <p>貧困率は属性で劇的に変わる。先住民・障害者・子ども・黒人・ヒスパニックが上位に立ち、白人（非ヒスパニック）とアジア系が下位に並ぶ。</p>
+
+          <div class="chart-card">
+            <div class="chart-card-title">人種・属性別 貧困率（OPM 2024）</div>
+            <div class="chart-card-sub">先住民21.2%、黒人17.9%、ヒスパニック16.6%、アジア9.1%、白人7.7%。障害者22.3%（2023）、子ども13.4%。</div>
+            <div class="chart-wrap tall"><canvas id="chartDemo"></canvas></div>
+            <div class="chart-source">Source: U.S. Census Bureau, POV-01 / POV-03, 2024</div>
+          </div>
+
+          <div class="chart-card">
+            <div class="chart-card-title">子どもの貧困率（CTC拡張と失効）</div>
+            <div class="chart-card-sub">2021年に5.2%まで低下した子ども貧困率は、拡張CTC失効で2022年に倍増し、2024年は13.4%へ。</div>
+            <div class="chart-wrap"><canvas id="chartChild"></canvas></div>
+            <div class="chart-source">Source: Census SPM 2019〜2024, CBPP解説</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: GEOGRAPHY -->
+      <section class="chapter">
+        <div class="chapter-header">
+          <div class="chapter-num">Section 3</div>
+          <h2 class="chapter-title">地域──どこで集積しているか</h2>
+        </div>
+        <div class="chapter-body">
+          <p>貧困率が最高水準の郡は、南部の黒人多数地域、中央アパラチア、先住民居留地に集中している。</p>
+
+          <div class="chart-card">
+            <div class="chart-card-title">最高貧困率の郡・居留地（抜粋）</div>
+            <div class="chart-card-sub">ローンズ郡AL、パインリッジ、マクダウェル郡WV、ボリバー郡MS──数字の塊で読むと、全米平均の5〜6倍の集積が見える。</div>
+            <div class="chart-wrap tall"><canvas id="chartGeo"></canvas></div>
+            <div class="chart-source">Source: Census ACS 2023, CDC data, Pine Ridge統計</div>
+          </div>
+
+          <div class="chart-card">
+            <div class="chart-card-title">マクダウェル郡（WV）人口推移</div>
+            <div class="chart-card-sub">1950年約98,000人から2025年16,878人へ、約82%の消失。石炭産業の衰退と若年層流出の複合。</div>
+            <div class="chart-wrap"><canvas id="chartMcDowell"></canvas></div>
+            <div class="chart-source">Source: U.S. Census 1950〜2020, ACS 2023, state estimate 2025</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: HARDSHIP -->
+      <section class="chapter">
+        <div class="chapter-header">
+          <div class="chapter-num">Section 4</div>
+          <h2 class="chapter-title">困窮の先端──ホームレス・食料・医療債</h2>
+        </div>
+        <div class="chapter-body">
+          <p>貧困の表面を貫いた先には、住居・食事・医療の危機が折り重なっている。</p>
+
+          <div class="chart-card">
+            <div class="chart-card-title">PITホームレス総数（1月単夜）</div>
+            <div class="chart-card-sub">2024年は77万1,480人で史上最多。前年比18%増、うち子どもホームレスは149,000人で+33%（訂正後）。</div>
+            <div class="chart-wrap"><canvas id="chartPIT"></canvas></div>
+            <div class="chart-source">Source: HUD AHAR 2010〜2024（PIT Count）</div>
+          </div>
+
+          <div class="chart-card">
+            <div class="chart-card-title">退役軍人ホームレス（2010→2024）</div>
+            <div class="chart-card-sub">HUD-VASHを中核に<strong>−55.6%</strong>（76,329 → 32,882）。1992年創設／2008年全米展開（訂正後）の政策成功事例。</div>
+            <div class="chart-wrap short"><canvas id="chartVet"></canvas></div>
+            <div class="chart-source">Source: HUD Veterans PIT 2010, 2024</div>
+          </div>
+
+          <div class="chart-card">
+            <div class="chart-card-title">食料不安世帯と児童食料不安（USDA）</div>
+            <div class="chart-card-sub">2024年の食料不安世帯は1,834万、そのうち「非常に低い食料安全」は約1,700万人相当。</div>
+            <div class="chart-wrap"><canvas id="chartFood"></canvas></div>
+            <div class="chart-source">Source: USDA ERS, Household Food Security 2021〜2024</div>
+          </div>
+
+          <div class="chart-card">
+            <div class="chart-card-title">医療債──総額と保有人口</div>
+            <div class="chart-card-sub">米家計の医療債2,200億ドル／1億人が支払い困難／年間医療関連破産約53万件。</div>
+            <div class="chart-wrap short"><canvas id="chartMedDebt"></canvas></div>
+            <div class="chart-source">Source: KFF 2024, Urban Institute, LendingTree 2024</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 5: POLICY -->
+      <section class="chapter">
+        <div class="chapter-header">
+          <div class="chapter-num">Section 5</div>
+          <h2 class="chapter-title">政策ショック──OBBBAの影響規模</h2>
+        </div>
+        <div class="chapter-body">
+          <p>2025年7月成立のOBBBAは、SNAP・メディケイド・ACAを同時に縮小する。規模を視覚化する。</p>
+
+          <div class="chart-card">
+            <div class="chart-card-title">OBBBA主要3分野の10年累計削減額（億ドル）</div>
+            <div class="chart-card-sub">SNAP 1,870億（約20%相当）／メディケイド 9,100〜9,300億／ACA強化PTC失効（推計値）。</div>
+            <div class="chart-wrap"><canvas id="chartOBBBA"></canvas></div>
+            <div class="chart-source">Source: CBO Score 2025.07, CBPP分析, KFF</div>
+          </div>
+
+          <div class="chart-card">
+            <div class="chart-card-title">ACA強化PTC失効による保険料変化</div>
+            <div class="chart-card-sub">中央値世帯で平均保険料$888（2025）→$1,904（2026）と2.14倍に。解約連鎖のリスク。</div>
+            <div class="chart-wrap short"><canvas id="chartACA"></canvas></div>
+            <div class="chart-source">Source: KFF 2025, CMS Marketplace Data</div>
+          </div>
+
+          <div class="chart-card">
+            <div class="chart-card-title">所得分布──上位5%と下位20%の年平均所得</div>
+            <div class="chart-card-sub">$490,000 vs $18,460、差は<strong>約27倍</strong>。世帯ジニ係数（訂正後）0.488。</div>
+            <div class="chart-wrap short"><canvas id="chartGini"></canvas></div>
+            <div class="chart-source">Source: Census "Income 2024", Table A-2</div>
+          </div>
+        </div>
+      </section>
+
+      <nav class="part-next-prev" aria-label="次に読むべきページ">
+        <a href="glossary.html" class="next-prev-card">
+          <div class="next-prev-label">NEXT</div>
+          <div class="next-prev-title">用語集 →</div>
+        </a>
+        <a href="sources.html" class="next-prev-card">
+          <div class="next-prev-label">NEXT</div>
+          <div class="next-prev-title">出典リスト →</div>
+        </a>
+      </nav>
+
+    </div>
+  </article>
+</main>
+
+<div data-partial="footer"></div>
+<div data-partial="backtotop"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="js/partials.js"></script>
+<script src="js/main.js"></script>
+<script>
+(function(){
+  'use strict';
+
+  // Wait for Chart.js to load
+  if (typeof Chart === 'undefined') {
+    console.error('Chart.js failed to load');
+    return;
+  }
+
+  function getColors() {
+    const cs = getComputedStyle(document.documentElement);
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    return {
+      textPrimary: cs.getPropertyValue('--text-primary').trim() || (isDark ? '#fafaf9' : '#1c1917'),
+      textMuted: cs.getPropertyValue('--text-muted').trim() || (isDark ? '#a8a29e' : '#78716c'),
+      gridColor: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)',
+      brand: cs.getPropertyValue('--brand-primary').trim() || '#b91c1c',
+      accent: cs.getPropertyValue('--brand-accent').trim() || '#d97706',
+      accent2: cs.getPropertyValue('--brand-accent-2').trim() || '#0369a1',
+      success: cs.getPropertyValue('--state-success').trim() || '#059669',
+      info: cs.getPropertyValue('--state-info').trim() || '#2563eb',
+      danger: cs.getPropertyValue('--state-danger').trim() || '#dc2626',
+      warning: cs.getPropertyValue('--state-warning').trim() || '#d97706',
+    };
+  }
+
+  let charts = [];
+
+  function commonOpts(c, extra) {
+    const opt = {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { labels: { color: c.textPrimary, font: { family: 'Noto Sans JP', size: 12 } } },
+        tooltip: { backgroundColor: 'rgba(17,17,17,0.9)', titleColor: '#fff', bodyColor: '#fff', borderWidth: 0, padding: 10 }
+      },
+      scales: {
+        x: { ticks: { color: c.textMuted, font: { size: 11 } }, grid: { color: c.gridColor, drawBorder: false } },
+        y: { ticks: { color: c.textMuted, font: { size: 11 } }, grid: { color: c.gridColor, drawBorder: false }, beginAtZero: true }
+      }
+    };
+    return Object.assign({}, opt, extra || {});
+  }
+
+  function buildCharts() {
+    const c = getColors();
+
+    // Destroy existing
+    charts.forEach(ch => { try { ch.destroy(); } catch(e){} });
+    charts = [];
+
+    Chart.defaults.font.family = 'Noto Sans JP, sans-serif';
+    Chart.defaults.color = c.textPrimary;
+
+    // 1. Scale
+    const el1 = document.getElementById('chartScale');
+    if (el1) charts.push(new Chart(el1, {
+      type: 'bar',
+      data: {
+        labels: ['OPM 10.6%', 'SPM 12.9%', 'ALICE+貧困 42%'],
+        datasets: [{
+          label: '人口/世帯ベースの貧困率(%)',
+          data: [10.6, 12.9, 42],
+          backgroundColor: [c.info, c.warning, c.brand],
+          borderRadius: 8
+        }]
+      },
+      options: commonOpts(c, { indexAxis: 'y', plugins: { legend: { display: false }}})
+    }));
+
+    // 2. OPM trend
+    const el2 = document.getElementById('chartOPM');
+    if (el2) charts.push(new Chart(el2, {
+      type: 'line',
+      data: {
+        labels: ['2019','2020','2021','2022','2023','2024'],
+        datasets: [{
+          label: 'OPM 公式貧困率 (%)',
+          data: [10.5, 11.4, 11.6, 11.5, 11.1, 10.6],
+          borderColor: c.brand,
+          backgroundColor: 'rgba(185,28,28,0.15)',
+          tension: 0.35,
+          fill: true,
+          pointBackgroundColor: c.brand,
+          pointRadius: 5
+        }]
+      },
+      options: commonOpts(c)
+    }));
+
+    // 3. Demographics
+    const el3 = document.getElementById('chartDemo');
+    if (el3) charts.push(new Chart(el3, {
+      type: 'bar',
+      data: {
+        labels: ['障害者','先住民','黒人','ヒス パニック','子ども','高齢者','アジア系','白人(非ヒス)'],
+        datasets: [{
+          label: '貧困率(%)',
+          data: [22.3, 21.2, 17.9, 16.6, 13.4, 10.2, 9.1, 7.7],
+          backgroundColor: [c.danger, c.danger, c.brand, c.accent, c.warning, c.info, c.accent2, c.success],
+          borderRadius: 6
+        }]
+      },
+      options: commonOpts(c, { indexAxis: 'y', plugins: { legend: { display: false }}})
+    }));
+
+    // 4. Child poverty
+    const el4 = document.getElementById('chartChild');
+    if (el4) charts.push(new Chart(el4, {
+      type: 'line',
+      data: {
+        labels: ['2019','2020','2021','2022','2023','2024'],
+        datasets: [{
+          label: '子どもの貧困率 SPM (%)',
+          data: [12.5, 9.7, 5.2, 12.4, 13.7, 13.4],
+          borderColor: c.accent,
+          backgroundColor: 'rgba(217,119,6,0.15)',
+          tension: 0.3,
+          fill: true,
+          pointBackgroundColor: c.accent,
+          pointRadius: 5
+        }]
+      },
+      options: commonOpts(c)
+    }));
+
+    // 5. Geography - top poverty rates
+    const el5 = document.getElementById('chartGeo');
+    if (el5) charts.push(new Chart(el5, {
+      type: 'bar',
+      data: {
+        labels: ['パインリッジ居留地','ローンズ郡 AL','グリーン郡 AL','ボリバー郡 MS (子ども)','マクダウェル郡 WV','全米OPM平均'],
+        datasets: [{
+          label: '貧困率(%)',
+          data: [57.57, 67, 59, 45, 28, 10.6],
+          backgroundColor: [c.brand, c.brand, c.accent, c.accent, c.warning, c.info],
+          borderRadius: 6
+        }]
+      },
+      options: commonOpts(c, { indexAxis: 'y', plugins: { legend: { display: false }}})
+    }));
+
+    // 6. McDowell population
+    const el6 = document.getElementById('chartMcDowell');
+    if (el6) charts.push(new Chart(el6, {
+      type: 'line',
+      data: {
+        labels: ['1950','1960','1980','2000','2010','2020','2025'],
+        datasets: [{
+          label: '人口（人）',
+          data: [98000, 71000, 49900, 27329, 22113, 19111, 16878],
+          borderColor: c.danger,
+          backgroundColor: 'rgba(220,38,38,0.15)',
+          tension: 0.3,
+          fill: true,
+          pointBackgroundColor: c.danger,
+          pointRadius: 4
+        }]
+      },
+      options: commonOpts(c)
+    }));
+
+    // 7. PIT
+    const el7 = document.getElementById('chartPIT');
+    if (el7) charts.push(new Chart(el7, {
+      type: 'bar',
+      data: {
+        labels: ['2018','2019','2020','2021','2022','2023','2024'],
+        datasets: [{
+          label: 'PITホームレス総数（人）',
+          data: [552830, 567715, 580466, 582462, 582462, 653104, 771480],
+          backgroundColor: c.brand,
+          borderRadius: 6
+        }]
+      },
+      options: commonOpts(c, { plugins: { legend: { display: false }}})
+    }));
+
+    // 8. Veterans
+    const el8 = document.getElementById('chartVet');
+    if (el8) charts.push(new Chart(el8, {
+      type: 'bar',
+      data: {
+        labels: ['2010 (76,329)','2024 (32,882)'],
+        datasets: [{
+          label: '退役軍人ホームレス（人）',
+          data: [76329, 32882],
+          backgroundColor: [c.danger, c.success],
+          borderRadius: 8
+        }]
+      },
+      options: commonOpts(c, { plugins: { legend: { display: false }}})
+    }));
+
+    // 9. Food insecurity
+    const el9 = document.getElementById('chartFood');
+    if (el9) charts.push(new Chart(el9, {
+      type: 'line',
+      data: {
+        labels: ['2021','2022','2023','2024'],
+        datasets: [
+          {
+            label: '食料不安世帯（百万）',
+            data: [13.5, 17.0, 18.0, 18.34],
+            borderColor: c.brand,
+            backgroundColor: 'rgba(185,28,28,0.15)',
+            tension: 0.3,
+            fill: true,
+            pointRadius: 5
+          },
+          {
+            label: '非常に低い食料安全（百万人）',
+            data: [8.6, 13.8, 17.0, 17.0],
+            borderColor: c.accent,
+            backgroundColor: 'rgba(217,119,6,0.1)',
+            tension: 0.3,
+            fill: false,
+            pointRadius: 4
+          }
+        ]
+      },
+      options: commonOpts(c)
+    }));
+
+    // 10. Medical Debt
+    const el10 = document.getElementById('chartMedDebt');
+    if (el10) charts.push(new Chart(el10, {
+      type: 'doughnut',
+      data: {
+        labels: ['医療債総額$2.2T (兆ドル)', '成人医療債保有 1億人', '年間医療関連破産 53万件'],
+        datasets: [{
+          data: [2200, 1000, 53],
+          backgroundColor: [c.brand, c.accent, c.info],
+          borderColor: 'transparent'
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { position: 'bottom', labels: { color: c.textPrimary, font: { size: 11 }, padding: 12 }},
+          tooltip: { backgroundColor: 'rgba(17,17,17,0.9)' }
+        }
+      }
+    }));
+
+    // 11. OBBBA
+    const el11 = document.getElementById('chartOBBBA');
+    if (el11) charts.push(new Chart(el11, {
+      type: 'bar',
+      data: {
+        labels: ['SNAP削減 $187B','メディケイド削減 $910-930B','ACA強化PTC失効 (推計)'],
+        datasets: [{
+          label: '10年累計削減（億ドル）',
+          data: [1870, 9200, 3350],
+          backgroundColor: [c.accent, c.brand, c.warning],
+          borderRadius: 8
+        }]
+      },
+      options: commonOpts(c, { indexAxis: 'y', plugins: { legend: { display: false }}})
+    }));
+
+    // 12. ACA
+    const el12 = document.getElementById('chartACA');
+    if (el12) charts.push(new Chart(el12, {
+      type: 'bar',
+      data: {
+        labels: ['2025 ($888)','2026 ($1,904)'],
+        datasets: [{
+          label: '年間平均保険料 (ドル)',
+          data: [888, 1904],
+          backgroundColor: [c.info, c.danger],
+          borderRadius: 8
+        }]
+      },
+      options: commonOpts(c, { plugins: { legend: { display: false }}})
+    }));
+
+    // 13. Gini (bottom 20 vs top 5)
+    const el13 = document.getElementById('chartGini');
+    if (el13) charts.push(new Chart(el13, {
+      type: 'bar',
+      data: {
+        labels: ['下位20%','中位20%','上位5%'],
+        datasets: [{
+          label: '平均世帯所得 ($)',
+          data: [18460, 87000, 490000],
+          backgroundColor: [c.info, c.accent, c.brand],
+          borderRadius: 8
+        }]
+      },
+      options: commonOpts(c, { plugins: { legend: { display: false }}})
+    }));
+  }
+
+  // Initial build
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', buildCharts);
+  } else {
+    buildCharts();
+  }
+
+  // Rebuild on theme change
+  const mo = new MutationObserver(function(mutations) {
+    for (const m of mutations) {
+      if (m.type === 'attributes' && m.attributeName === 'data-theme') {
+        buildCharts();
+        break;
+      }
+    }
+  });
+  mo.observe(document.documentElement, { attributes: true });
+})();
+</script>
+</body>
+</html>

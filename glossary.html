@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#fafaf9">
+<meta name="description" content="OPM, SPM, ALICE, SNAP, WIC, TANF, HUD-VASH, OBBBA, CFPB, CTC──アメリカ貧困家庭の真実で頻出する略称・制度・用語を一次資料ベースで解説。">
+<title>用語集 | アメリカの貧困家庭の真実</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@500;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .glossary-filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 16px 0 20px;
+  }
+  .filter-btn {
+    background: var(--bg-elev-2);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-full);
+    padding: 6px 12px;
+    font-size: 12px;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    font-family: var(--font-mono);
+    font-weight: 700;
+  }
+  .filter-btn.active {
+    background: var(--brand-primary);
+    color: var(--text-inverse);
+    border-color: var(--brand-primary);
+  }
+  .filter-btn:hover { border-color: var(--brand-primary); }
+  .search-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--bg-elev-2);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 10px 14px;
+    margin: 12px 0 0;
+  }
+  .search-box input {
+    flex: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--text-primary);
+    font-size: 15px;
+    font-family: var(--font-sans);
+  }
+  .search-box input::placeholder { color: var(--text-muted); }
+  .search-icon { color: var(--text-muted); font-size: 16px; }
+
+  .glossary-item {
+    background: var(--bg-elev-1);
+    border: 1px solid var(--border-subtle);
+    border-left: 4px solid var(--brand-primary);
+    border-radius: var(--radius-md);
+    padding: 16px 18px;
+    margin: 0 0 12px;
+    box-shadow: var(--shadow-sm);
+  }
+  .glossary-item[data-cat="policy"] { border-left-color: var(--brand-accent-2); }
+  .glossary-item[data-cat="metric"] { border-left-color: var(--state-info); }
+  .glossary-item[data-cat="program"] { border-left-color: var(--state-success); }
+  .glossary-item[data-cat="org"] { border-left-color: var(--text-muted); }
+  .glossary-item[data-cat="geo"] { border-left-color: var(--brand-accent); }
+
+  .gl-head {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+  }
+  .gl-term {
+    font-family: var(--font-serif);
+    font-weight: 900;
+    font-size: 18px;
+    color: var(--text-primary);
+    line-height: 1.3;
+  }
+  .gl-abbr {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 700;
+    letter-spacing: 0.05em;
+  }
+  .gl-cat {
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: var(--radius-full);
+    font-family: var(--font-mono);
+    font-weight: 700;
+    background: var(--bg-elev-3);
+    color: var(--text-secondary);
+    letter-spacing: 0.05em;
+  }
+  .gl-body {
+    font-size: 14px;
+    line-height: 1.75;
+    color: var(--text-secondary);
+  }
+  .gl-body strong { color: var(--text-primary); }
+  .gl-ref {
+    margin-top: 8px;
+    font-size: 11px;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+  }
+  .no-result {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--text-muted);
+    font-size: 14px;
+  }
+</style>
+</head>
+<body>
+<div data-partial="header"></div>
+<div data-partial="drawer"></div>
+
+<main>
+  <header class="article-header">
+    <div class="container">
+      <nav class="breadcrumb">
+        <a href="index.html">ホーム</a>
+        <span class="breadcrumb-sep">›</span>
+        <span>用語集</span>
+      </nav>
+      <div class="article-eyebrow">GLOSSARY · 35語</div>
+      <h1 class="article-title">用語集──略称・制度・指標を一次資料ベースで</h1>
+      <p class="article-subtitle">OPM、SPM、ALICE、SNAP、WIC、TANF、HUD-VASH、OBBBA、CFPB、CTC──アメリカ貧困を読むのに必要な略称・制度を、ひとつずつ丁寧に解説。訂正レポートで指摘された組織名・年代・名称の誤りは、このページで全て訂正済み。</p>
+      <div class="article-meta">
+        <span>📖 50音/A-Z併記</span>
+        <span>🔎 検索・カテゴリ絞込</span>
+        <span>✏️ 訂正反映済</span>
+      </div>
+    </div>
+  </header>
+
+  <article class="article-body">
+    <div class="container">
+
+      <div class="search-box">
+        <span class="search-icon">🔎</span>
+        <input type="text" id="glossarySearch" placeholder="用語を検索（例：SNAP、ジニ、ALICE）">
+      </div>
+
+      <div class="glossary-filter" id="glossaryFilter">
+        <button class="filter-btn active" data-cat="all">すべて</button>
+        <button class="filter-btn" data-cat="metric">指標</button>
+        <button class="filter-btn" data-cat="program">給付制度</button>
+        <button class="filter-btn" data-cat="policy">政策・法</button>
+        <button class="filter-btn" data-cat="org">機関</button>
+        <button class="filter-btn" data-cat="geo">地域・人口</button>
+      </div>
+
+      <div id="glossaryList">
+
+        <!-- METRICS -->
+        <div class="glossary-item" data-cat="metric">
+          <div class="gl-head"><span class="gl-term">公式貧困指標</span><span class="gl-abbr">OPM / Official Poverty Measure</span><span class="gl-cat">指標</span></div>
+          <div class="gl-body">米国勢調査局が1960年代に制定した貧困ライン算出方法。食料支出の3倍を基準とし、税・給付は税前所得で計算、現物給付（SNAP、住宅補助、メディケイド等）を含まない。2024年の貧困率は<strong>10.6%（3,590万人）</strong>。</div>
+          <div class="gl-ref">Ref: U.S. Census Bureau, Income in the United States: 2024 (2025.09)</div>
+        </div>
+
+        <div class="glossary-item" data-cat="metric">
+          <div class="gl-head"><span class="gl-term">補足的貧困指標</span><span class="gl-abbr">SPM / Supplemental Poverty Measure</span><span class="gl-cat">指標</span></div>
+          <div class="gl-body">OPMの欠陥を補うために米国勢調査局が2011年に導入した補助的測定手法。現物給付・税額控除・必須支出（医療費、保育費、通勤費等）・地域生活費差を考慮。2024年SPM貧困率は<strong>12.9%（4,370万人）</strong>。</div>
+          <div class="gl-ref">Ref: Census "The Supplemental Poverty Measure: 2024"</div>
+        </div>
+
+        <div class="glossary-item" data-cat="metric">
+          <div class="gl-head"><span class="gl-term">ALICE世帯</span><span class="gl-abbr">Asset Limited, Income Constrained, Employed</span><span class="gl-cat">指標</span></div>
+          <div class="gl-body">働いており公式貧困ラインを超えているが、住宅・食・保育・医療・交通・通信・税など「家計サバイバル予算」を支払えない世帯。NPOのUnited Wayが算定。全米で<strong>5,552万世帯（約42%）</strong>に達する。</div>
+          <div class="gl-ref">Ref: United Way ALICE Report 2023</div>
+        </div>
+
+        <div class="glossary-item" data-cat="metric">
+          <div class="gl-head"><span class="gl-term">ディープ・ポバティ</span><span class="gl-abbr">Deep Poverty</span><span class="gl-cat">指標</span></div>
+          <div class="gl-body">所得が公式貧困ラインの50%未満の層。「深い貧困」「極度の貧困」とも。2024年で<strong>約1,700万人</strong>、全人口の5.1%。</div>
+          <div class="gl-ref">Ref: Census POV-01 2024</div>
+        </div>
+
+        <div class="glossary-item" data-cat="metric">
+          <div class="gl-head"><span class="gl-term">ジニ係数</span><span class="gl-abbr">Gini Coefficient</span><span class="gl-cat">指標</span></div>
+          <div class="gl-body">所得不平等の代表的指標。0（完全平等）〜1（完全不平等）。米国は2024年で<strong>世帯ジニ0.488、家族ジニ0.456（訂正後）</strong>。先進国では最悪水準。元原稿の「0.446」は誤り。</div>
+          <div class="gl-ref">Ref: Census "Income 2024", Table A-4／訂正反映</div>
+        </div>
+
+        <div class="glossary-item" data-cat="metric">
+          <div class="gl-head"><span class="gl-term">連邦貧困ライン</span><span class="gl-abbr">Federal Poverty Level / FPL</span><span class="gl-cat">指標</span></div>
+          <div class="gl-body">HHSが毎年発表する貧困ガイドライン。2025年：1人世帯<strong>$15,650</strong>、4人世帯<strong>$32,150</strong>。2026年：1人世帯<strong>$15,960</strong>、4人世帯<strong>$33,000</strong>。SNAP、メディケイド、ACA補助金の資格判定に使われる。</div>
+          <div class="gl-ref">Ref: HHS Poverty Guidelines 2025/2026</div>
+        </div>
+
+        <div class="glossary-item" data-cat="metric">
+          <div class="gl-head"><span class="gl-term">持続的貧困郡</span><span class="gl-abbr">Persistent Poverty Counties</span><span class="gl-cat">指標</span></div>
+          <div class="gl-body">30年以上（3連続センサス）貧困率20%以上が続いた郡。USDA ERSの最新定義で<strong>353郡（訂正後）</strong>。一部資料では318郡。元原稿「309郡」は誤り。大半が南部・ミシシッピデルタ・アパラチア・国境地域・居留地。</div>
+          <div class="gl-ref">Ref: USDA ERS最新集計／訂正反映</div>
+        </div>
+
+        <div class="glossary-item" data-cat="metric">
+          <div class="gl-head"><span class="gl-term">タイム・ポバティ</span><span class="gl-abbr">Time Poverty</span><span class="gl-cat">指標</span></div>
+          <div class="gl-body">金銭的貧困に加え、複数の仕事や長時間通勤、介護負担などによって「自由な時間」すら奪われる状態。全米で<strong>930万人</strong>が複数の仕事を掛け持ち（労働者の5.7%）。</div>
+          <div class="gl-ref">Ref: BLS CPS 2024</div>
+        </div>
+
+        <!-- PROGRAMS -->
+        <div class="glossary-item" data-cat="program">
+          <div class="gl-head"><span class="gl-term">SNAP</span><span class="gl-abbr">Supplemental Nutrition Assistance Program</span><span class="gl-cat">給付</span></div>
+          <div class="gl-body">低所得者向け食料支援。旧称フードスタンプ。EBTカードで電子給付。2024年時点で<strong>受給者4,210万人（人口の12.3%）</strong>。OBBBAで10年累計<strong>1,870億ドル（≈20%）</strong>削減、就労要件は<strong>55〜64歳（訂正後）</strong>まで拡大。元原稿「55〜65歳」「毎年20%削減」は誤り。</div>
+          <div class="gl-ref">Ref: USDA FNS, OBBBA条文／訂正反映</div>
+        </div>
+
+        <div class="glossary-item" data-cat="program">
+          <div class="gl-head"><span class="gl-term">WIC</span><span class="gl-abbr">Special Supplemental Nutrition Program for Women, Infants, and Children</span><span class="gl-cat">給付</span></div>
+          <div class="gl-body">妊産婦・乳幼児向け栄養支援。FY2024の月平均参加者は<strong>約670万人（訂正後）</strong>。元原稿「690万人」は過大評価。給付内容は離乳食、乳児用ミルク、野菜・果物クーポン等。</div>
+          <div class="gl-ref">Ref: USDA FNS FY2024／訂正反映</div>
+        </div>
+
+        <div class="glossary-item" data-cat="program">
+          <div class="gl-head"><span class="gl-term">TANF</span><span class="gl-abbr">Temporary Assistance for Needy Families</span><span class="gl-cat">給付</span></div>
+          <div class="gl-body">貧困家庭向け一時現金給付。1996年福祉改革でAFDCから転換、州ブロック・グラント化。給付額は州で大きく異なり、ミシシッピ州4人世帯で月$260程度。</div>
+          <div class="gl-ref">Ref: HHS ACF TANF program data</div>
+        </div>
+
+        <div class="glossary-item" data-cat="program">
+          <div class="gl-head"><span class="gl-term">メディケイド</span><span class="gl-abbr">Medicaid</span><span class="gl-cat">給付</span></div>
+          <div class="gl-body">低所得者向け公的医療保険。連邦・州共同運営。2024年加入者<strong>約7,800万人</strong>。OBBBAで10年累計<strong>9,100〜9,300億ドル削減（訂正後）</strong>。就労要件・資格再審査頻回化で数百万人が脱落予測。</div>
+          <div class="gl-ref">Ref: CMS, CBO Score 2025.07／訂正反映</div>
+        </div>
+
+        <div class="glossary-item" data-cat="program">
+          <div class="gl-head"><span class="gl-term">メディケア</span><span class="gl-abbr">Medicare</span><span class="gl-cat">給付</span></div>
+          <div class="gl-body">65歳以上の高齢者と障害者向け連邦医療保険。Part A（入院）、Part B（外来）、Part C（Advantage）、Part D（処方薬）。2025年に移民税収は<strong>$58.7億</strong>がメディケア財源に流入。</div>
+          <div class="gl-ref">Ref: CMS Medicare fact sheet</div>
+        </div>
+
+        <div class="glossary-item" data-cat="program">
+          <div class="gl-head"><span class="gl-term">CTC（拡張児童税額控除）</span><span class="gl-abbr">Child Tax Credit / Expanded</span><span class="gl-cat">給付</span></div>
+          <div class="gl-body">子育て世帯への税額控除。2021年ARPAで1子あたり最大$3,600、全額還付可能な拡張CTCが実施され、子ども貧困率は<strong>5.2%</strong>まで劇的に低下。2022年失効で2倍以上にリバウンド、2024年は<strong>13.4%</strong>。</div>
+          <div class="gl-ref">Ref: Census SPM 2019〜2024, CBPP</div>
+        </div>
+
+        <div class="glossary-item" data-cat="program">
+          <div class="gl-head"><span class="gl-term">EITC</span><span class="gl-abbr">Earned Income Tax Credit</span><span class="gl-cat">給付</span></div>
+          <div class="gl-body">勤労所得税額控除。低〜中所得の勤労世帯に対する還付可能税額控除。2024年に子ども3人以上の家族で最大$7,830。</div>
+          <div class="gl-ref">Ref: IRS EITC Tax Year 2024</div>
+        </div>
+
+        <div class="glossary-item" data-cat="program">
+          <div class="gl-head"><span class="gl-term">HUD-VASH</span><span class="gl-abbr">HUD-Veterans Affairs Supportive Housing</span><span class="gl-cat">給付</span></div>
+          <div class="gl-body">HUD家賃補助券（セクション8）とVA医療・ケースワーク支援を組み合わせた退役軍人向け恒久的支援住宅プログラム。<strong>1992年創設・2008年全米展開（訂正後）</strong>。元原稿「2008年創設」は誤り。2010〜2024年で退役軍人ホームレスを<strong>−55.6%</strong>減少。</div>
+          <div class="gl-ref">Ref: HUD-VA資料／訂正反映</div>
+        </div>
+
+        <div class="glossary-item" data-cat="program">
+          <div class="gl-head"><span class="gl-term">セクション8／家賃補助券</span><span class="gl-abbr">Housing Choice Voucher Program</span><span class="gl-cat">給付</span></div>
+          <div class="gl-body">HUDが所得の30%を超える家賃部分を補助する制度。ただし資格者の受給率は<strong>25%</strong>にとどまり、待機リストは州により5〜10年。</div>
+          <div class="gl-ref">Ref: HUD PHA annual reports</div>
+        </div>
+
+        <div class="glossary-item" data-cat="program">
+          <div class="gl-head"><span class="gl-term">ACAマーケットプレイス</span><span class="gl-abbr">Affordable Care Act Marketplace</span><span class="gl-cat">給付</span></div>
+          <div class="gl-body">2010年成立のACA（オバマケア）が定めた個人医療保険取引所。2025年の加入者<strong>約2,430万人</strong>、そのうち<strong>約2,200万人</strong>が保険料補助（PTC）を受給（訂正後）。元原稿「24.4M/22.4M」は微高め。</div>
+          <div class="gl-ref">Ref: CMS Marketplace Open Enrollment Report 2025／訂正反映</div>
+        </div>
+
+        <div class="glossary-item" data-cat="program">
+          <div class="gl-head"><span class="gl-term">強化PTC</span><span class="gl-abbr">Enhanced Premium Tax Credit</span><span class="gl-cat">給付</span></div>
+          <div class="gl-body">2021年ARPAで拡張され、IRAで2025年まで延長されたACA保険料補助。2026年1月で失効予定。失効により平均保険料が<strong>$888→$1,904（2.14倍）</strong>へ。</div>
+          <div class="gl-ref">Ref: KFF 2025, CMS</div>
+        </div>
+
+        <!-- POLICY -->
+        <div class="glossary-item" data-cat="policy">
+          <div class="gl-head"><span class="gl-term">OBBBA</span><span class="gl-abbr">One Big Beautiful Bill Act</span><span class="gl-cat">政策</span></div>
+          <div class="gl-body">2025年7月成立の大型歳出・税制改正法。SNAP 10年累計1,870億ドル削減、メディケイド9,100〜9,300億ドル削減、ACA強化PTC失効、就労要件厳格化、非市民の給付制限を同時実施。本サイト14部全編で最大の論点。</div>
+          <div class="gl-ref">Ref: Public Law 2025, CBO Score</div>
+        </div>
+
+        <div class="glossary-item" data-cat="policy">
+          <div class="gl-head"><span class="gl-term">ABAWD要件</span><span class="gl-abbr">Able-Bodied Adults Without Dependents</span><span class="gl-cat">政策</span></div>
+          <div class="gl-body">扶養家族のいない就労可能成人に対するSNAP就労要件。週20時間の就労・職業訓練・ボランティアが必要。OBBBAで対象年齢上限が18〜49歳から<strong>55〜64歳（訂正後）</strong>まで拡大。ミシシッピ州だけで<strong>約33,000人</strong>が脱落推計。</div>
+          <div class="gl-ref">Ref: OBBBA条文／訂正反映</div>
+        </div>
+
+        <div class="glossary-item" data-cat="policy">
+          <div class="gl-head"><span class="gl-term">CFPB医療債務信用情報除外ルール</span><span class="gl-abbr">CFPB Medical Debt Rule</span><span class="gl-cat">政策</span></div>
+          <div class="gl-body">2024年に消費者金融保護局（CFPB）が策定、医療債務を信用情報から除外する連邦ルール。<strong>2025年7月の連邦地裁判決で無効化</strong>。医療債が再び信用スコアを傷つける状態に戻り、医療費破産・住宅喪失の要因に。</div>
+          <div class="gl-ref">Ref: CFPB Rule 2024, US District Court 2025.07</div>
+        </div>
+
+        <div class="glossary-item" data-cat="policy">
+          <div class="gl-head"><span class="gl-term">Pigford I・II</span><span class="gl-abbr">Pigford v. Glickman / Pigford II</span><span class="gl-cat">政策</span></div>
+          <div class="gl-body">USDAによる黒人農家への人種差別訴訟。Pigford I（1999年和解）の支払総額は<strong>約10億ドル（訂正後／当初合意額ではなく実績ベース）</strong>。Pigford II（2010年）は<strong>12.5億ドル</strong>（正確）。黒人の土地保有面積ピーク1910年の<strong>1,600〜1,900万エーカー</strong>から現在<strong>150〜450万エーカー</strong>へ。</div>
+          <div class="gl-ref">Ref: USDA settlement docs／訂正反映</div>
+        </div>
+
+        <div class="glossary-item" data-cat="policy">
+          <div class="gl-head"><span class="gl-term">連邦最低賃金</span><span class="gl-abbr">Federal Minimum Wage</span><span class="gl-cat">政策</span></div>
+          <div class="gl-body">2009年以降<strong>$7.25/時</strong>で据置き。16年間で実質購買力は3割超低下。フルタイム年収<strong>$15,080</strong>は単身貧困ライン未満。1ベッドルーム家賃（全米中央値$1,600/月超）を借りるには$28〜33/時の「ハウジング・ウェージ」が必要。</div>
+          <div class="gl-ref">Ref: DOL WHD, NLIHC Out of Reach 2024</div>
+        </div>
+
+        <!-- ORGANIZATIONS -->
+        <div class="glossary-item" data-cat="org">
+          <div class="gl-head"><span class="gl-term">米国勢調査局</span><span class="gl-abbr">U.S. Census Bureau</span><span class="gl-cat">機関</span></div>
+          <div class="gl-body">商務省下の連邦機関。10年毎のセンサス、ACS（American Community Survey）、CPS、貧困・所得統計を発表。『Income in the United States: 2024』は2025年9月公表。</div>
+          <div class="gl-ref">Ref: census.gov</div>
+        </div>
+
+        <div class="glossary-item" data-cat="org">
+          <div class="gl-head"><span class="gl-term">USDA ERS</span><span class="gl-abbr">Economic Research Service, U.S. Dept. of Agriculture</span><span class="gl-cat">機関</span></div>
+          <div class="gl-body">農務省経済調査局。食料不安、持続的貧困郡、農村経済を研究。食料不安世帯数は毎年12月公表、『Household Food Security in the United States』シリーズが代表的。</div>
+          <div class="gl-ref">Ref: ers.usda.gov</div>
+        </div>
+
+        <div class="glossary-item" data-cat="org">
+          <div class="gl-head"><span class="gl-term">HUD</span><span class="gl-abbr">U.S. Dept. of Housing and Urban Development</span><span class="gl-cat">機関</span></div>
+          <div class="gl-body">住宅都市開発省。セクション8、HUD-VASH、PIT Count（AHAR）を所管。2024年1月のPITでホームレス総数771,480人を集計。</div>
+          <div class="gl-ref">Ref: hud.gov</div>
+        </div>
+
+        <div class="glossary-item" data-cat="org">
+          <div class="gl-head"><span class="gl-term">CBPP</span><span class="gl-abbr">Center on Budget and Policy Priorities</span><span class="gl-cat">機関</span></div>
+          <div class="gl-body">低所得者政策に強いシンクタンク。SNAP、EITC、CTC、税制の分析を多数公表。</div>
+          <div class="gl-ref">Ref: cbpp.org</div>
+        </div>
+
+        <div class="glossary-item" data-cat="org">
+          <div class="gl-head"><span class="gl-term">KFF</span><span class="gl-abbr">Kaiser Family Foundation</span><span class="gl-cat">機関</span></div>
+          <div class="gl-body">医療政策専門のNPO／シンクタンク。医療費、メディケイド、ACA、医療債務の調査で権威。</div>
+          <div class="gl-ref">Ref: kff.org</div>
+        </div>
+
+        <div class="glossary-item" data-cat="org">
+          <div class="gl-head"><span class="gl-term">CBO</span><span class="gl-abbr">Congressional Budget Office</span><span class="gl-cat">機関</span></div>
+          <div class="gl-body">議会予算局。立法案の予算影響評価（scoring）を無党派で提供。OBBBAの10年累計9.1〜9.3兆削減推計はCBO値。</div>
+          <div class="gl-ref">Ref: cbo.gov</div>
+        </div>
+
+        <div class="glossary-item" data-cat="org">
+          <div class="gl-head"><span class="gl-term">CFPB</span><span class="gl-abbr">Consumer Financial Protection Bureau</span><span class="gl-cat">機関</span></div>
+          <div class="gl-body">消費者金融保護局。2010年ドッドフランク法で設立。医療債務信用情報除外ルールを2024年に策定、2025年7月に連邦地裁で無効化。</div>
+          <div class="gl-ref">Ref: consumerfinance.gov</div>
+        </div>
+
+        <div class="glossary-item" data-cat="org">
+          <div class="gl-head"><span class="gl-term">NCIPC</span><span class="gl-abbr">National Center for Injury Prevention and Control</span><span class="gl-cat">機関</span></div>
+          <div class="gl-body">CDC傘下の傷害予防研究センター。薬物過剰摂取死統計を所管。元原稿で「CDC部長アワディ氏」とした人物は正しくは<strong>NCIPC長官</strong>（2025年7月時点、訂正反映）、同年以降は<strong>NCSTLTPHIW代理副長官</strong>に異動。</div>
+          <div class="gl-ref">Ref: CDC organization／訂正反映</div>
+        </div>
+
+        <div class="glossary-item" data-cat="org">
+          <div class="gl-head"><span class="gl-term">Pew Research Center</span><span class="gl-abbr">Pew</span><span class="gl-cat">機関</span></div>
+          <div class="gl-body">非営利調査機関。移民、宗教、世論の定量分析で定評。非正規移民数は2023年推計で<strong>約1,400万人（訂正後）</strong>。元原稿「1,100万人」は旧値。</div>
+          <div class="gl-ref">Ref: Pew "Unauthorized Immigrant Population Estimates" 2025.08／訂正反映</div>
+        </div>
+
+        <div class="glossary-item" data-cat="org">
+          <div class="gl-head"><span class="gl-term">Prison Policy Initiative</span><span class="gl-abbr">PPI</span><span class="gl-cat">機関</span></div>
+          <div class="gl-body">マサチューセッツ州のNPO。米国の大量投獄（年間$1,820億コスト、200万人収監）の包括的統計を発表。</div>
+          <div class="gl-ref">Ref: prisonpolicy.org</div>
+        </div>
+
+        <!-- GEO -->
+        <div class="glossary-item" data-cat="geo">
+          <div class="gl-head"><span class="gl-term">パインリッジ居留地</span><span class="gl-abbr">Pine Ridge Indian Reservation</span><span class="gl-cat">地域</span></div>
+          <div class="gl-body">サウスダコタ州・ネブラスカ州にまたがるオグララ・ラコタ・スー族居留地。面積<strong>210万エーカー、全米第8位（訂正後、元原稿「第7位」は誤り）</strong>。貧困率57.57%、失業率80〜90%、平均寿命<strong>66.81年</strong>。極寒期−34℃、酷暑期38℃（訂正後、元原稿−50℃・45℃は誤り）。</div>
+          <div class="gl-ref">Ref: BIA, ACS 2023／訂正反映</div>
+        </div>
+
+        <div class="glossary-item" data-cat="geo">
+          <div class="gl-head"><span class="gl-term">ナバホ・ネーション</span><span class="gl-abbr">Navajo Nation</span><span class="gl-cat">地域</span></div>
+          <div class="gl-body">アリゾナ・ユタ・ニューメキシコにまたがる全米最大の居留地。失業率42〜48.5%、中央値世帯所得約$20,000、水道アクセス欠落30〜40%（EPA基準18%）。</div>
+          <div class="gl-ref">Ref: Navajo Nation Government, EPA 2022</div>
+        </div>
+
+        <div class="glossary-item" data-cat="geo">
+          <div class="gl-head"><span class="gl-term">アパラチア地域</span><span class="gl-abbr">Appalachia</span><span class="gl-cat">地域</span></div>
+          <div class="gl-body">アパラチア山脈沿いの13州423郡。ARC（Appalachian Regional Commission）指定。中央アパラチア（WV、KY東部、VA南西、TN東部）は経済的困窮度最大で、郡の77が「distressed」、103が「at-risk」、226が「transitional」。</div>
+          <div class="gl-ref">Ref: ARC 2025 fiscal year classification</div>
+        </div>
+
+        <div class="glossary-item" data-cat="geo">
+          <div class="gl-head"><span class="gl-term">ブラックベルト</span><span class="gl-abbr">Black Belt</span><span class="gl-cat">地域</span></div>
+          <div class="gl-body">アラバマ南部、ミシシッピ・デルタ、ジョージア南西部等を貫く肥沃な黒土地帯。奴隷制プランテーションの歴史から黒人人口比率が高く、ローンズ郡AL、グリーン郡AL、ボリバー郡MSなどが典型的貧困集積。中央値世帯所得<strong>$25,655</strong>（全米の約30%）。</div>
+          <div class="gl-ref">Ref: Census ACS 2023, Southern Poverty Law Center</div>
+        </div>
+
+        <div class="glossary-item" data-cat="geo">
+          <div class="gl-head"><span class="gl-term">マクダウェル郡</span><span class="gl-abbr">McDowell County, WV</span><span class="gl-cat">地域</span></div>
+          <div class="gl-body">ウェストバージニア州の旧石炭郡。1950年代<strong>約98,000人</strong>から2025年<strong>16,878人（82%消失）</strong>。男性平均寿命<strong>約66.0〜66.3年（訂正後）</strong>、元原稿「64歳9か月」は補正前の値。</div>
+          <div class="gl-ref">Ref: Census 1950〜2020, ACS 2023, CDC 2021-23／訂正反映</div>
+        </div>
+
+        <div class="glossary-item" data-cat="geo">
+          <div class="gl-head"><span class="gl-term">グリーンウッド市</span><span class="gl-abbr">Greenwood, Mississippi</span><span class="gl-cat">地域</span></div>
+          <div class="gl-body">ミシシッピ州レフロア郡の中心都市。2022年閉鎖の<strong>Greenwood Leflore Hospital</strong>の所在地（訂正後）。元原稿「グリーンビル」は誤り。</div>
+          <div class="gl-ref">Ref: 病院公式／訂正反映</div>
+        </div>
+
+      </div>
+
+      <div class="no-result" id="noResult" style="display:none;">検索条件に一致する用語はありません。別のキーワードで試してください。</div>
+
+      <nav class="part-next-prev" aria-label="次に読むべきページ" style="margin-top:24px;">
+        <a href="sources.html" class="next-prev-card">
+          <div class="next-prev-label">NEXT</div>
+          <div class="next-prev-title">出典リスト →</div>
+        </a>
+        <a href="corrections.html" class="next-prev-card">
+          <div class="next-prev-label">NEXT</div>
+          <div class="next-prev-title">訂正レポート →</div>
+        </a>
+      </nav>
+    </div>
+  </article>
+</main>
+
+<div data-partial="footer"></div>
+<div data-partial="backtotop"></div>
+
+<script src="js/partials.js"></script>
+<script src="js/main.js"></script>
+<script>
+(function(){
+  'use strict';
+  const search = document.getElementById('glossarySearch');
+  const filter = document.getElementById('glossaryFilter');
+  const list = document.getElementById('glossaryList');
+  const noResult = document.getElementById('noResult');
+  if (!search || !filter || !list) return;
+
+  let currentCat = 'all';
+
+  function apply() {
+    const q = (search.value || '').trim().toLowerCase();
+    const items = list.querySelectorAll('.glossary-item');
+    let visible = 0;
+    items.forEach(function(item){
+      const cat = item.getAttribute('data-cat');
+      const text = item.textContent.toLowerCase();
+      const catMatch = currentCat === 'all' || cat === currentCat;
+      const textMatch = !q || text.indexOf(q) >= 0;
+      if (catMatch && textMatch) {
+        item.style.display = '';
+        visible++;
+      } else {
+        item.style.display = 'none';
+      }
+    });
+    noResult.style.display = visible === 0 ? '' : 'none';
+  }
+
+  search.addEventListener('input', apply);
+  filter.addEventListener('click', function(e){
+    const btn = e.target.closest('.filter-btn');
+    if (!btn) return;
+    filter.querySelectorAll('.filter-btn').forEach(function(b){ b.classList.remove('active'); });
+    btn.classList.add('active');
+    currentCat = btn.getAttribute('data-cat');
+    apply();
+  });
+})();
+</script>
+</body>
+</html>
